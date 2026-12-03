@@ -1,4 +1,4 @@
-import { Input } from "../input";
+import { Input } from "../ui/input";
 
 function CommonFormElement({currentItem, value, onChange}) {
     switch (currentItem.componentType) {

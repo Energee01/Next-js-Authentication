@@ -1,6 +1,6 @@
 "use client"
 
-import CommonFormElement from "@/components/ui/form-element/page";
+import CommonFormElement from "@/components/form-element/page";
 import { Label } from "@/components/ui/label";
 import { initialLoginFormData, LoginFormControls } from "../utils";
 import { useState } from "react";

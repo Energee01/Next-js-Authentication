@@ -2,7 +2,7 @@
 
 import { Label } from "@/components/ui/label";
 import { initialSignupFormData, RegformControls } from "../utils";
-import CommonFormElement from "@/components/ui/form-element/page";
+import CommonFormElement from "@/components/form-element/page";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { regUserAction } from "@/actions";

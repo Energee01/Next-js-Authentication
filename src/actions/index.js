@@ -101,3 +101,43 @@ export async function loginUserAction(formData) {
         }
     }
 }
+
+export async function fetchAuthUserAction() {
+    await connectToDb()
+    try{
+        //get the cookie first
+        const cookieStore = await cookies();
+        const token = cookieStore.get("token")?.value || "";
+        if(token === '') {
+            return {
+                success: false,
+                message: "Invalid Token"
+            };
+        }
+
+        const decodedToken = jwt.verify(token, process.env.JWT_KEY);
+        const getUserInfo = await User.findOne({_id : decodedToken.id});
+
+
+        if(getUserInfo) {
+            return{
+                success: true,
+                data: JSON.parse(JSON.stringify(getUserInfo))
+            };
+        }
+        
+    }catch(error){
+        console.error("Error occurred", error);
+        return{
+            success: false,
+            message: "Something went wrong"
+
+        }
+    }
+}
+
+
+export async function logoutAction() {
+    const cookieStore = await cookies();
+    cookieStore.delete("token");
+}
