@@ -18,8 +18,31 @@ export const RegformControls = [{
     type: 'password'
 }];
 
+
+export const LoginFormControls = [{
+    
+    name: 'email',
+    label: ' email',
+    placeholder: "Please enter your email",
+    componentType : 'input',
+    type: 'email'
+},{
+    name: 'password',
+    label: ' Password',
+    placeholder: "Please enter your password",
+    componentType : 'input',
+    type: 'password'
+
+}]
+
 export const initialSignupFormData = {
     userName: '',
+    email: '',
+    password: ''
+};
+
+
+export const initialLoginFormData = {
     email: '',
     password: ''
 }

@@ -3,6 +3,8 @@
 import connectToDb from "@/database";
 import User from "@/models";
 import bcryptjs from "bcryptjs"
+import jwt from "jsonwebtoken";
+import { cookies } from "next/headers";
 
 
 export async function regUserAction(formData){
@@ -37,6 +39,62 @@ export async function regUserAction(formData){
 
     }catch(error){
         console.error("Error Occurred", error);
+        return{
+            success: false,
+            message: "Something went wrong"
+        }
+    }
+};
+
+
+export async function loginUserAction(formData) {
+    await connectToDb();
+
+    try{
+         const {email, password } = formData;
+
+         //check if user exist in the database
+
+        const existingUser = await User.findOne({email});
+        if(!existingUser) {
+            return {
+                success: false,
+                message: "User doesn't exist"
+            }
+        }
+
+        //check if password is valid
+        const validPassword = await bcryptjs.compare(password, existingUser.password)
+        if(!validPassword) {
+            return {
+                message: "Invalid Credentials",
+                success: false
+            }
+        }
+
+        //create token data
+        const createTokenData = {
+            id: existingUser._id,
+            userName : existingUser.userName,
+            email: existingUser.email
+        }
+
+
+        const token = jwt.sign(createTokenData, process.env.JWT_KEY,{expiresIn: "1d"});
+
+        //storing the token in cookies
+        const cookieStore = await cookies();
+        cookieStore.set('token', token);
+
+        return {
+            success: true,
+            message: "User logged-in successfully"
+        }
+
+
+
+    }catch(error){
+        console.error("Error occurred", error);
         return{
             success: false,
             message: "Something went wrong"

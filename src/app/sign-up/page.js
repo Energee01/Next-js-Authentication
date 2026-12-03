@@ -6,21 +6,29 @@ import CommonFormElement from "@/components/ui/form-element/page";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { regUserAction } from "@/actions";
+import {useRouter} from "next/navigation"
 
 
 
 function SignUp() {
 
-    const [signUpFormData, setSignupFormData] = useState(initialSignupFormData)
+    const [signUpFormData, setSignupFormData] = useState(initialSignupFormData);
+    const router = useRouter();
 
-    function handleSignUpBtnValid(){
-        return Object.keys(signUpFormData).every(key=> signUpFormData[key].trim() !== '')
+    
+
+    function handleSignUpBtnValid() {
+        return Object.keys(signUpFormData).every((key) => signUpFormData[key].trim() !== '')
     }
-async function handleSignUp(){
+async function handleSignUp() {
     const result = await regUserAction(signUpFormData);
     console.log(result)
 
-    if(result?.data) router.push('/sign-in')
+    if(result?.success) {
+        router.push('/sign-in');
+    } else {
+        alert(result?.message ?? "Something went wrong");
+    }
  }
 
     return(
